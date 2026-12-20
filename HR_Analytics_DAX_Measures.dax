@@ -1,0 +1,13 @@
+Total Employees = DISTINCTCOUNT('HR Data'[Emp_ID])
+
+Employees Left = CALCULATE([Total Employees], 'HR Data'[Attrition] = "Yes")
+
+Attrition Rate % = DIVIDE([Employees Left], [Total Employees], 0)
+
+Average Salary = AVERAGE('HR Data'[Salary_INR])
+
+Average Experience = AVERAGE('HR Data'[Experience_Years])
+
+Average Satisfaction = AVERAGE('HR Data'[Satisfaction])
+
+Active Employees = CALCULATE([Total Employees], 'HR Data'[Attrition] = "No")
